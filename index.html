@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Qasim Portfolio - Premium Thumbnails</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* BACKGROUND PARTICLES */
+    .bg-particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+      border-radius: 50%;
+      animation: float 15s linear infinite;
+    }
+    @keyframes float {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 1; }
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(45deg,#ff6ec4,#7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: #ff6ec4;
+      left: 0;
+      bottom: -4px;
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+    }
+    .hero h2 {
+      font-size: 3rem;
+      background: linear-gradient(90deg,#ff6ec4,#7873f5,#4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 5s infinite linear;
+    }
+    .hero p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+    @keyframes shine {
+      from { background-position: 0%; }
+      to { background-position: 200%; }
+    }
+
+    /* PORTFOLIO */
+    .portfolio {
+      padding: 80px 20px;
+    }
+    .portfolio h3 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #ffccff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .thumb {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .thumb img {
+      width: 100%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .thumb:hover img {
+      transform: scale(1.1) rotate(1deg);
+    }
+    .thumb:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    }
+    .thumb span {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(5px);
+    }
+
+    /* PROCESS SECTION */
+    .process {
+      padding: 80px 20px;
+      background: linear-gradient(135deg,#1f1c2c,#928DAB);
+    }
+    .process h3 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      color: #fffacd;
+    }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+    .step {
+      flex: 1 1 220px;
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .step:hover { transform: translateY(-8px); }
+    .step h4 {
+      margin-bottom: 10px;
+      background: linear-gradient(90deg,#ff6ec4,#7873f5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .contact h3 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+    form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input, textarea {
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 1rem;
+    }
+    button {
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg,#ff6ec4,#7873f5);
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    button:hover { transform: scale(1.05); }
+
+    /* FOOTER */
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      margin-top: 40px;
+    }
+    footer p {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particles -->
+  <div class="bg-particles"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>Qasim Portfolio</h1>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <h2>Premium Thumbnail Designer</h2>
+    <p>I design eye-catching YouTube thumbnails with a professional workflow</p>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio" id="portfolio">
+    <h3>My Portfolio</h3>
+    <div class="grid">
+      <div class="thumb"><img src="1.png" alt=""><span>Thumbnail 1</span></div>
+      <div class="thumb"><img src="2.png" alt=""><span>Thumbnail 2</span></div>
+      <div class="thumb"><img src="3.jpg" alt=""><span>Thumbnail 3</span></div>
+      <div class="thumb"><img src="4.png" alt=""><span>Thumbnail 4</span></div>
+      <div class="thumb"><img src="5.jpg" alt=""><span>Thumbnail 5</span></div>
+      <div class="thumb"><img src="6.png" alt=""><span>Thumbnail 6</span></div>
+      <div class="thumb"><img src="7.jpg" alt=""><span>Thumbnail 7</span></div>
+      <div class="thumb"><img src="8.png" alt=""><span>Thumbnail 8</span></div>
+      <div class="thumb"><img src="9.png" alt=""><span>Thumbnail 9</span></div>
+      <div class="thumb"><img src="10.png" alt=""><span>Thumbnail 10</span></div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process" id="process">
+    <h3>My Design Process</h3>
+    <div class="steps">
+      <div class="step"><h4>1. Brief</h4><p>Understanding client needs clearly.</p></div>
+      <div class="step"><h4>2. Research</h4><p>Analyzing competitors & audience.</p></div>
+      <div class="step"><h4>3. Sketch</h4><p>Rough layout before Photoshop.</p></div>
+      <div class="step"><h4>4. Create</h4><p>Final premium thumbnail in Photoshop.</p></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h3>Contact Me</h3>
+    <form action="https://formspree.io/f/xqadwaaq" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required/>
+      <input type="email" name="email" placeholder="Your Email" required/>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Qasim - Professional Thumbnail Designer</p>
+  </footer>
+
+  <script>
+    // PARTICLE CREATION
+    const container = document.querySelector('.bg-particles');
+    for (let i=0; i<50; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.left = Math.random()*100 + 'vw';
+      particle.style.animationDuration = 10 + Math.random()*20 + 's';
+      container.appendChild(particle);
+    }
+  </script>
+</body>
+</html>
